@@ -1,4 +1,9 @@
 **ЧЕРНОВИК**
+Uart Settings:  
+Baud Rate: 19200  
+Parity: No Parity  
+Stop bit: One Stop
+Data Size: 8 bit
 
 Структура команды:  
 PRIORITY  
