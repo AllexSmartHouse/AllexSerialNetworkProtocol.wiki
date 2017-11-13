@@ -91,7 +91,7 @@ DATA_LENGTH может быть равна 0 только в одном случ
 При получении данного пакета, если адрес устройства соответствует переданному, устройство должно ответить пакетом INFO на адрес host address  
 
 ## Пакет INFO
-0x05 < host address> <data length> 0x00 0x21 < slave address> < device type length> < device type[]> < description length> < description[]> < checksum>  
+0x05 < host address> < data length> 0x00 0x21 < slave address> < device type length> < device type[]> < description length> < description[]> < checksum>  
 Пакет с высоким приоритетом(0x05), для устройства с адресом(host address), данные длинной(data length), служебные команды(0x00), команда INFO(0x21), адрес отправителя(slave address), строка с типом устройства(str length, str[]), строка с описанием устройства(str length, str[]), контрольная сумма(checksum)  
 В этом пакете устройство сообщает свой тип и дается краткое описание. Тип - строка без спецсимволов и пробелов, предназначенная для идентефикации устройства и подбора протокола для работы с ним. Описание не стандартизировано и может содержать любую информацию в любом виде(в том числе в бинарном).  
 
