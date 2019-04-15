@@ -73,7 +73,6 @@ subscribe addressed - адреса устройств, события с кот�
 3) command - переменная нигде не хранится и может быть только записана
 Переменная может быть readonly, writeonly и readwrite
 
-
 ## Типы переменных
 название-размер-enum index  
 uint8_t	1 1			  
@@ -94,3 +93,55 @@ link	20			6
 		string16	16	название поля  
 		uint8_t	1	номер слота  
 		uint8_t	1	ожидаемый тип(для валидации)  
+
+#Пакеты управления переменными
+
+## Пакет GET_VARIABLES_COUNT  
+Запрашивает количество всех переменных, которые доступны для внешнего доступа у устройства  
+0x03 < device address> 0x03 0x00 0x21 < self address> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 3 байта данных(0x03), служебные команды(0x00), команда GET_VARIABLES_COUNT(0x21), адрес отправителя(self address) контрольная сумма(checksum)  
+  
+## Пакет RESPONSE_VARIABLES_COUNT  
+Возвращает количество переменных, которые доступны для внешнего доступа у устройства  
+0x03 < device address> 0x04 0x00 0x22 < self address> <count> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 4 байта данных(0x04), служебные команды(0x00), команда RESPONSE_VARIABLES_COUNT(0x22), адрес отправителя(self address), количество переменных(count), контрольная сумма(checksum)  
+
+  
+## Пакет GET_VARIABLES  
+Запрашивает подробную информацию о переменных, начиная с определенной  
+0x03 < device address> 0x04 0x00 0x23 < self address> <start index> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 4 байта данных(0x04), служебные команды(0x00), команда GET_VARIABLES(0x23), адрес отправителя(self address), переменная начиная с которой нужно отправлять переменные(start index), контрольная сумма(checksum)  
+  
+## Пакет RESPONSE_VARIABLES  
+Возвращает подробную информацию о переменных, начиная с запрошенной и заканчивая последней(или столько, сколько уместится в пакет)  
+0x03 < device address> <data length> 0x00 0x24 < self address> <start index> <last index> [variables] < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда RESPONSE_VARIABLES(0x24), адрес отправителя(self address), первая переменная в списке(start index), последняя переменная в списке(last index), список переменных в формате variable_info [variables],контрольная сумма(checksum)  
+  
+## Пакет GET_VARIABLE  
+Запрашивает значение переменной  
+0x03/0x06 < device/group address> <data length> 0x00 0x25 < self address> <variable_info> < checksum>  
+Пакет с высоким приоритетом(0x03 или 0x06), для устройства с адресом(device/group address), размер данных(data length), служебные команды(0x00), команда GET_VARIABLES(0x25), адрес отправителя(self address), переменная (variable_info),контрольная сумма(checksum)  
+  
+## Пакет RESPONSE_VARIABLE  
+Запрашивает значение переменной  
+0x03 < device address> <data length> 0x00 0x26 < self address> <variable_info> <variable> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда RESPONSE_VARIABLE(0x26), адрес отправителя(self address), переменная (variable_info), содержимое переменное в зависимости от типа(variable),контрольная сумма(checksum)  
+  
+## Пакет SET_VARIABLE  
+Устанавливает значение переменной  
+0x03 < device address> <data length> 0x00 0x27 <variable_info> <variable> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда SET_VARIABLE(0x27), переменная (variable_info), содержимое переменное в зависимости от типа(variable),контрольная сумма(checksum)  
+  
+## Пакет SUBSCRIBE_TO_VARIABLE  
+Запрашивает/отменяет подписку на изменение переменной  
+0x03 < device address> <data length> 0x00 0x28 <variable_info> <subscribe> <priority> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда SUBSCRIBE_TO_VARIABLE(0x28), переменная (variable_info), флаг подписки(1) или отписки(0)(<subscribe>), флаг важности подписки(priority), контрольная сумма(checksum)  
+  
+## Пакет EVENT_VARIABLE_CHANGED  
+Информирование подписчиков о том, что переменная была изменена
+0x09/0x0A < device address> <data length> 0x00 0x29 <variable_info> <variable> < checksum>  
+Пакет события с приоритетом в зависимости от подписки(0x09 или 0x0A), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда EVENT_VARIABLE_CHANGED(0x29), переменная (variable_info), содержимое переменной(<variable>),контрольная сумма(checksum)  
+  
+### Описание структуры variable_info  
+string16 - название переменной
+uint8_t - тип переменной
