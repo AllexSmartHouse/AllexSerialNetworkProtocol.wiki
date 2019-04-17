@@ -134,13 +134,13 @@ link	20			6
   
 ## Пакет SUBSCRIBE_TO_VARIABLE  
 Запрашивает/отменяет подписку на изменение переменной  
-0x03 < device address> < data length> 0x00 0x28 < variable_info> < subscribe> < priority> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда SUBSCRIBE_TO_VARIABLE(0x28), переменная (variable_info), флаг подписки(1) или отписки(0)(<subscribe>), флаг важности подписки(priority), контрольная сумма(checksum)  
+0x03/0x06 < device/group address> < data length> 0x00 0x28 < variable_info> < subscribe> < priority> < checksum>  
+Пакет с высоким приоритетом(0x03/0x06), для устройства с адресом(device/group address), размер данных(data length), служебные команды(0x00), команда SUBSCRIBE_TO_VARIABLE(0x28), переменная (variable_info), флаг подписки(1) или отписки(0)(<subscribe>), флаг важности подписки(priority), контрольная сумма(checksum)  
   
 ## Пакет EVENT_VARIABLE_CHANGED  
 Информирование подписчиков о том, что переменная была изменена
-0x09/0x0A < device address> < data length> 0x00 0x29 < variable_info> < variable> < checksum>  
-Пакет события с приоритетом в зависимости от подписки(0x09 или 0x0A), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда EVENT_VARIABLE_CHANGED(0x29), переменная (variable_info)(вместо количества слотов содержит индекс изменившегося слота), содержимое переменной(variable),контрольная сумма(checksum)  
+0x09/0x0A < 0x00> < data length> 0x00 0x29 < self personal address> < self group address> < variable_info> < variable> < checksum>  
+Пакет события с приоритетом в зависимости от подписки(0x09 или 0x0A), адрес бродкаста(0x00), размер данных(data length), служебные команды(0x00), команда EVENT_VARIABLE_CHANGED(0x29), собственный адрес(self personal address), собственный групповой адрес(self group address), переменная (variable_info)(вместо количества слотов содержит индекс изменившегося слота), содержимое переменной(variable),контрольная сумма(checksum)  
   
 ### Описание структуры variable_info  
 string16 - название переменной
