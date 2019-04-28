@@ -42,7 +42,7 @@ CHECKSUM - простая чек сумма. Равняется сумме вс�
 При получении данного пакета устройство должно отправить пакет PONG  
 
 ## Пакет PONG
-0x03 0x00 < data length> 0x00 0x01 0x01 < personal addresses count> < addresses> < group addresses count> < addresses> < checksum>  
+0x03 0x00 < data length> 0x00 0x01 0x01 < personal addresses count> < addresses> < group addresses count> < addresses> < subscribe addresses count> < addresses> < checksum>  
 Пакет с высоким приоритетом(0x03), широковещательный(0x00), с данными размером(data length), служебные команды(0x00), команда PONG(0x01), версия данных(0x01), количество адресов устройств(personal addresses count), список адресов(addresses), количество адресов груп(group addresses count), список адресов(addresses), количество адресов подписок(subscribe addresses count), список адресов(addresses), контрольная сумма(checksum)  
 Пакет содержит список адресов, пакеты для которых устройство желает получать.
 personal addresses - адреса устойство(в том числе собственный адрес устройства)
