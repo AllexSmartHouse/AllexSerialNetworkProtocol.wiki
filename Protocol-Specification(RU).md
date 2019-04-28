@@ -37,13 +37,13 @@ CHECKSUM - простая чек сумма. Равняется сумме вс�
 
 # Специализированные пакеты
 ## Пакет PING
-0x03 0x00 0x02 0x00 0x00 0x05  
-Пакет с высоким приоритетом(0x03), широковещательный(0x00), 2 байт данных(0x00), служебные команды(0x00), команда PING(0x00), контрольная сумма(0x03)  
+0x03 0x00 0x03 0x00 0x00 0x01 0x06  
+Пакет с высоким приоритетом(0x03), широковещательный(0x00), 3 байт данных(0x03), служебные команды(0x00), команда PING(0x00), версия данных(0x01), контрольная сумма(0x06)  
 При получении данного пакета устройство должно отправить пакет PONG  
 
 ## Пакет PONG
-0x03 0x00 < data length> 0x00 0x01 < personal addresses count> < addresses> < group addresses count> < addresses> < checksum>  
-Пакет с высоким приоритетом(0x03), широковещательный(0x00), с данными размером(data length), служебные команды(0x00), команда PONG(0x01), количество адресов устройств(personal addresses count), список адресов(addresses), количество адресов груп(group addresses count), список адресов(addresses), количество адресов подписок(subscribe addresses count), список адресов(addresses), контрольная сумма(checksum)  
+0x03 0x00 < data length> 0x00 0x01 0x01 < personal addresses count> < addresses> < group addresses count> < addresses> < checksum>  
+Пакет с высоким приоритетом(0x03), широковещательный(0x00), с данными размером(data length), служебные команды(0x00), команда PONG(0x01), версия данных(0x01), количество адресов устройств(personal addresses count), список адресов(addresses), количество адресов груп(group addresses count), список адресов(addresses), количество адресов подписок(subscribe addresses count), список адресов(addresses), контрольная сумма(checksum)  
 Пакет содержит список адресов, пакеты для которых устройство желает получать.
 personal addresses - адреса устойство(в том числе собственный адрес устройства)
 group addresses - адреса групп, к которым устройство причесляет себя
@@ -56,13 +56,13 @@ subscribe addressed - адреса устройств, события с кот�
 
 # Дополнительные пакеты
 ## Пакет REQUEST_INFO
-0x03 < slave address> 0x03 0x00 0x20 < host address> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(slave address), 3 байта данных(0x03), служебные команды(0x00), команда GET_INFO(0x20), адрес отправителя(host address) контрольная сумма(checksum)  
+0x03 < slave address> 0x04 0x00 0x20 0x01 < host address> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(slave address), 3 байта данных(0x04), служебные команды(0x00), команда GET_INFO(0x20), версия данных(0x01), адрес отправителя(host address) контрольная сумма(checksum)  
 При получении данного пакета, если адрес устройства соответствует переданному, устройство должно ответить пакетом INFO на адрес host address  
 
 ## Пакет RESPONSE_INFO
-0x03 < host address> < data length> 0x00 0x21 < slave address> < device type length> < device type[]> < description length> < description[]> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(host address), данные длинной(data length), служебные команды(0x00), команда RESPONSE_INFO(0x21), адрес отправителя(slave address), строка с типом устройства(str length, str[]), строка с описанием устройства(str length, str[]), контрольная сумма(checksum)  
+0x03 < host address> < data length> 0x00 0x21 0x01 < slave address> < device type length> < device type[]> < description length> < description[]> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(host address), данные длинной(data length), служебные команды(0x00), команда RESPONSE_INFO(0x21), версия данных(0x01), адрес отправителя(slave address), строка с типом устройства(str length, str[]), строка с описанием устройства(str length, str[]), контрольная сумма(checksum)  
 В этом пакете устройство сообщает свой тип и дается краткое описание. Тип - строка без спецсимволов и пробелов, предназначенная для идентефикации устройства и подбора протокола для работы с ним. Описание не стандартизировано и может содержать любую информацию в любом виде(в том числе в бинарном).  
 
 # Принципы управления устройством
@@ -98,50 +98,50 @@ link	20			6
 
 ## Пакет GET_VARIABLES_COUNT  
 Запрашивает количество всех переменных, которые доступны для внешнего доступа у устройства  
-0x03 < device address> 0x03 0x00 0x22 < self address> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 3 байта данных(0x03), служебные команды(0x00), команда GET_VARIABLES_COUNT(0x22), адрес отправителя(self address) контрольная сумма(checksum)  
+0x03 < device address> 0x04 0x00 0x22 0x01 < self address> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 4 байта данных(0x04), служебные команды(0x00), команда GET_VARIABLES_COUNT(0x22), версия данных(0x01), адрес отправителя(self address) контрольная сумма(checksum)  
   
 ## Пакет RESPONSE_VARIABLES_COUNT  
 Возвращает количество переменных, которые доступны для внешнего доступа у устройства  
-0x03 < device address> 0x04 0x00 0x23 < self address> < count> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 4 байта данных(0x04), служебные команды(0x00), команда RESPONSE_VARIABLES_COUNT(0x23), адрес отправителя(self address), количество переменных(count), контрольная сумма(checksum)  
+0x03 < device address> 0x05 0x00 0x23 0x01 < self address> < count> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 5 байт данных(0x05), служебные команды(0x00), команда RESPONSE_VARIABLES_COUNT(0x23), версия данных(0x01), адрес отправителя(self address), количество переменных(count), контрольная сумма(checksum)  
 
   
 ## Пакет GET_VARIABLES  
 Запрашивает подробную информацию о переменных, начиная с определенной  
-0x03 < device address> 0x04 0x00 0x24 < self address> < start index> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 4 байта данных(0x04), служебные команды(0x00), команда GET_VARIABLES(0x24), адрес отправителя(self address), переменная начиная с которой нужно отправлять переменные(start index), контрольная сумма(checksum)  
+0x03 < device address> 0x05 0x00 0x24 0x01 < self address> < start index> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), 5 байт данных(0x05), служебные команды(0x00), команда GET_VARIABLES(0x24), версия данных(0x01), адрес отправителя(self address), переменная начиная с которой нужно отправлять переменные(start index), контрольная сумма(checksum)  
   
 ## Пакет RESPONSE_VARIABLES  
 Возвращает подробную информацию о переменных, начиная с запрошенной и заканчивая последней(или столько, сколько уместится в пакет)  
-0x03 < device address> < data length> 0x00 0x25 < self address> < start index> < last index> [ variables] < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда RESPONSE_VARIABLES(0x25), адрес отправителя(self address), первая переменная в списке(start index), последняя переменная в списке(last index), список переменных в формате variable_info [ variables],контрольная сумма(checksum)  
+0x03 < device address> < data length> 0x00 0x25 0x01 < self address> < start index> < last index> [ variables] < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда RESPONSE_VARIABLES(0x25), версия данных(0x01), адрес отправителя(self address), первая переменная в списке(start index), последняя переменная в списке(last index), список переменных в формате variable_info [ variables],контрольная сумма(checksum)  
   
 ## Пакет GET_VARIABLE  
 Запрашивает значение переменной  
-0x03/0x06 < device/group address> < data length> 0x00 0x26 < self address> < variable_info> < checksum>  
-Пакет с высоким приоритетом(0x03 или 0x06), для устройства с адресом(device/group address), размер данных(data length), служебные команды(0x00), команда GET_VARIABLES(0x26), адрес отправителя(self address), переменная (variable_info)(вместо количества слотов содержит индекс слота из которого следует прочитать значение),контрольная сумма(checksum)  
+0x03/0x06 < device/group address> < data length> 0x00 0x26 0x01 < self address> < variable_info> < checksum>  
+Пакет с высоким приоритетом(0x03 или 0x06), для устройства с адресом(device/group address), размер данных(data length), служебные команды(0x00), команда GET_VARIABLES(0x26), версия данных(0x01), адрес отправителя(self address), переменная (variable_info)(вместо количества слотов содержит индекс слота из которого следует прочитать значение),контрольная сумма(checksum)  
   
 ## Пакет RESPONSE_VARIABLE  
 Запрашивает значение переменной  
-0x03 < device address> < data length> 0x00 0x27 < self address> < variable_info> < variable> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда RESPONSE_VARIABLE(0x27), адрес отправителя(self address), переменная (variable_info)(вместо количества слотов содержит индекс слота из которого прочитано значение), содержимое переменное в зависимости от типа(variable),контрольная сумма(checksum)  
+0x03 < device address> < data length> 0x00 0x27 0x01 < self address> < variable_info> < variable> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда RESPONSE_VARIABLE(0x27), версия данных(0x01), адрес отправителя(self address), переменная (variable_info)(вместо количества слотов содержит индекс слота из которого прочитано значение), содержимое переменное в зависимости от типа(variable),контрольная сумма(checksum)  
   
 ## Пакет SET_VARIABLE  
 Устанавливает значение переменной  
-0x03 < device address> < data length> 0x00 0x28 < variable_info> < variable> < checksum>  
-Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда SET_VARIABLE(0x28), переменная (variable_info)(вместо количества слотов содержит индекс слота в который следует установить значение), содержимое переменное в зависимости от типа(variable),контрольная сумма(checksum)  
+0x03 < device address> < data length> 0x00 0x28 0x01 < variable_info> < variable> < checksum>  
+Пакет с высоким приоритетом(0x03), для устройства с адресом(device address), размер данных(data length), служебные команды(0x00), команда SET_VARIABLE(0x28), версия данных(0x01), переменная (variable_info)(вместо количества слотов содержит индекс слота в который следует установить значение), содержимое переменное в зависимости от типа(variable),контрольная сумма(checksum)  
   
 ## Пакет SUBSCRIBE_TO_VARIABLE  
 Запрашивает/отменяет подписку на изменение переменной  
-0x03/0x06 < device/group address> < data length> 0x00 0x29 < variable_info> < subscribe> < priority> < checksum>  
-Пакет с высоким приоритетом(0x03/0x06), для устройства с адресом(device/group address), размер данных(data length), служебные команды(0x00), команда SUBSCRIBE_TO_VARIABLE(0x29), переменная (variable_info), флаг подписки(1) или отписки(0)(<subscribe>), флаг важности подписки(priority), контрольная сумма(checksum)  
+0x03/0x06 < device/group address> < data length> 0x00 0x29 0x01 < variable_info> < subscribe> < priority> < checksum>  
+Пакет с высоким приоритетом(0x03/0x06), для устройства с адресом(device/group address), размер данных(data length), служебные команды(0x00), команда SUBSCRIBE_TO_VARIABLE(0x29), версия данных(0x01), переменная (variable_info), флаг подписки(1) или отписки(0)(<subscribe>), флаг важности подписки(priority), контрольная сумма(checksum)  
   
 ## Пакет EVENT_VARIABLE_CHANGED  
 Информирование подписчиков о том, что переменная была изменена  
 Приоритет выбирается на основе запросов подспичиков, если есть хотя бы один кто хочет максимальный приоритет - шлется по максимуму.
-< package_info> < device address> < data length> 0x00 0x2A < variable_info> < variable> < checksum>  
-Пакет события с приоритетом в зависимости от подписки(package_info), адрес устройства(device address), размер данных(data length), служебные команды(0x00), команда EVENT_VARIABLE_CHANGED(0x2A), переменная (variable_info)(вместо количества слотов содержит индекс изменившегося слота), содержимое переменной(variable),контрольная сумма(checksum)  
+< package_info> < device address> < data length> 0x00 0x2A 0x01 < variable_info> < variable> < checksum>  
+Пакет события с приоритетом в зависимости от подписки(package_info), адрес устройства(device address), размер данных(data length), служебные команды(0x00), версия данных(0x01), команда EVENT_VARIABLE_CHANGED(0x2A), переменная (variable_info)(вместо количества слотов содержит индекс изменившегося слота), содержимое переменной(variable),контрольная сумма(checksum)  
   
 ### Описание структуры variable_info  
 string16 - название переменной
